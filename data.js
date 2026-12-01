@@ -27,6 +27,16 @@ window.PRODUCTS = {
 
 window.DELIVERIES = [
   {
+    id: "2026-12-03",
+    date: "2026-12-03",
+    title: "12/3(목) 납품 예정 (11/25 사용분)",
+    patients: [
+      { date: "2026-11-25", name: "이O호", chart: "30223", lines: [["S3", 1], ["SP", 1]] },
+      { date: "2026-11-25", name: "김O권", chart: "30014", lines: [["SP", 2], ["ATT", 1]] }
+    ],
+    extra: []
+  },
+  {
     id: "2026-11-25",
     date: "2026-11-25",
     title: "11/25(수) 납품 예정 (11/19·11/20·11/24 사용분)",
