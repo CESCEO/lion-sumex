@@ -14,6 +14,9 @@
   function kstStamp() { var d = kstNow(); return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate()) + " " + pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes()); }
   function kstYM() { var d = kstNow(); return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1); }
   function monthOf(dl) { return dl.date.slice(0, 7); }
+  // 마감은 납품일이 아니라 사용일 기준 (2026-12-02 사용자 지시)
+  function usedIn(dl, ym) { return dl.patients.some(function (pt) { return pt.date.slice(0, 7) === ym; }); }
+  function inMonth(dl, ym) { return monthOf(dl) === ym || usedIn(dl, ym); }
   function nextMonthFirst(ym) { var y = +ym.slice(0, 4), m = +ym.slice(5, 7); m++; if (m > 12) { m = 1; y++; } return y + "-" + pad(m) + "-01"; }
   function monthEnd(ym) { var y = +ym.slice(0, 4), m = +ym.slice(5, 7); return ym + "-" + pad(new Date(Date.UTC(y, m, 0)).getUTCDate()); }
   function canClose(ym) { var d = kstNow(); var today = d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate()); return today >= nextMonthFirst(ym); }
@@ -35,7 +38,7 @@
   function statusOf(dl) { return dl.fixed || state.deliveries[dl.id] || { status: "pending" }; }
 
   var months = [];
-  D.forEach(function (d) { var m = monthOf(d); if (months.indexOf(m) < 0) months.push(m); });
+  D.forEach(function (d) { var m = monthOf(d); if (months.indexOf(m) < 0) months.push(m); d.patients.forEach(function (pt) { var pm = pt.date.slice(0, 7); if (months.indexOf(pm) < 0) months.push(pm); }); });
   if (months.indexOf(kstYM()) < 0) months.push(kstYM());
   months.sort();
   var qs = new URLSearchParams(location.search);
@@ -53,8 +56,9 @@
 
   function monthRows(ym) {
     var rows = [];
-    D.filter(function (d) { return monthOf(d) === ym; }).forEach(function (dl) {
+    D.forEach(function (dl) {
       dl.patients.forEach(function (pt) {
+        if (pt.date.slice(0, 7) !== ym) return;
         pt.lines.forEach(function (l) { rows.push({ date: pt.date, pr: P[l[0]], qty: l[1], name: pt.name, chart: pt.chart, dl: dl.id }); });
       });
     });
@@ -64,12 +68,12 @@
 
   function render() {
     renderMonths();
-    var list = D.filter(function (d) { return monthOf(d) === cur; });
+    var list = D.filter(function (d) { return inMonth(d, cur); });
     var rows = monthRows(cur);
     var hp = 0, bj = 0, q = 0;
     rows.forEach(function (r) { hp += r.pr.hp * r.qty; bj += r.pr.bj * r.qty; q += r.qty; });
     var doneN = list.filter(function (d) { return statusOf(d).status === "done"; }).length;
-    var pats = 0; list.forEach(function (d) { pats += d.patients.length; });
+    var pats = 0; list.forEach(function (d) { d.patients.forEach(function (pt) { if (pt.date.slice(0, 7) === cur) pats++; }); });
 
     $("mTitle").textContent = kLabel(cur) + " 납품 현황";
     $("tiles").innerHTML =
@@ -190,7 +194,7 @@
   $("btnClose").onclick = function () {
     if (!canClose(cur)) return;
     guard(function (pin) {
-      var pend = D.filter(function (d) { return monthOf(d) === cur && statusOf(d).status !== "done"; }).length;
+      var pend = D.filter(function (d) { return inMonth(d, cur) && statusOf(d).status !== "done"; }).length;
       var msg = kLabel(cur) + " 마감을 요청할까요?" + (pend ? "\n(아직 납품 대기 " + pend + "건이 있어요)" : "");
       if (!confirm(msg)) return;
       post({ pin: pin, action: "close", month: cur, value: { status: "requested", at: kstStamp(), by: C.owner } }, "마감 요청이 접수됐어요. 마감 서류가 만들어졌어요.");
