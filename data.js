@@ -28,12 +28,13 @@ window.PRODUCTS = {
 window.DELIVERIES = [
   {
     id: "2026-12-09",
-    date: "2026-12-09",
-    title: "납품 예정 (12/8·12/9 사용분 · 납품일 미정)",
+    date: "2026-12-10",
+    title: "12/10(목) 납품 예정 (12/8·12/9 사용분)",
     patients: [
       { date: "2026-12-08", name: "김O민", chart: "29997", lines: [["ND", 1]] },
       { date: "2026-12-09", name: "강O규", chart: "29724", lines: [["C65", 1], ["C80", 2], ["SP", 1], ["AFF", 1], ["ATT", 1]] },
-      { date: "2026-12-09", name: "김O연", chart: "30250", lines: [["C65", 1], ["C80", 2], ["AFF", 1], ["ATT", 1]] }
+      { date: "2026-12-09", name: "김O연", chart: "30250", lines: [["C65", 1], ["C80", 2], ["AFF", 1], ["ATT", 1]] },
+      { date: "2026-12-09", name: "정O재", chart: "30560", lines: [["C80", 2], ["SP", 1], ["S1", 6], ["ATT", 2]] }
     ],
     extra: []
   },
