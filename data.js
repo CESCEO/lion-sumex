@@ -27,6 +27,15 @@ window.PRODUCTS = {
 
 window.DELIVERIES = [
   {
+    id: "2026-12-11b",
+    date: "2026-12-11",
+    title: "납품 예정 (12/11 사용분 · 납품일 미정)",
+    patients: [
+      { date: "2026-12-11", name: "고O숙", chart: "26765", lines: [["C65", 1], ["C80", 2], ["AFF", 1], ["ATT", 1]] }
+    ],
+    extra: []
+  },
+  {
     id: "2026-12-11",
     date: "2026-12-11",
     title: "12/11(금) 납품 예정 (12/10 사용분)",
