@@ -29,17 +29,23 @@ window.DELIVERIES = [
   {
     id: "2026-12-15",
     date: "2026-12-15",
-    title: "납품 예정 (12/15 사용분 · 납품일 미정)",
+    title: "12/15(화) 납품 (12/8·12/9·12/15 사용분 + 교환)",
+    fixed: { status: "done", by: "최은성", at: "2026-12-15" },
     patients: [
+      { date: "2026-12-08", name: "장O희", chart: "30504", lines: [["SP", 1]] },
+      { date: "2026-12-09", name: "임O진", chart: "30693", lines: [["S3", 1]] },
       { date: "2026-12-15", name: "유O서", chart: "30616", lines: [["C65", 1], ["C80", 2], ["SP", 2], ["S1", 4]] },
       { date: "2026-12-15", name: "김O경", chart: "30255", lines: [["ND", 1]] }
     ],
-    extra: []
+    extra: [
+      { p: "TT", kind: "교환", qty: 1, note: "ICONIX 1 (512) 1개 회수 후 ICONIX 1 TT (312)로 교환" }
+    ]
   },
   {
     id: "2026-12-11b",
-    date: "2026-12-11",
-    title: "납품 예정 (12/11 사용분 · 납품일 미정)",
+    date: "2026-12-15",
+    title: "12/15(화) 납품 (12/11 사용분)",
+    fixed: { status: "done", by: "최은성", at: "2026-12-15" },
     patients: [
       { date: "2026-12-11", name: "고O숙", chart: "26765", lines: [["C65", 1], ["C80", 2], ["AFF", 1], ["ATT", 1]] }
     ],
@@ -47,8 +53,9 @@ window.DELIVERIES = [
   },
   {
     id: "2026-12-11",
-    date: "2026-12-11",
-    title: "12/11(금) 납품 예정 (12/10 사용분)",
+    date: "2026-12-15",
+    title: "12/15(화) 납품 (12/10 사용분)",
+    fixed: { status: "done", by: "최은성", at: "2026-12-15" },
     patients: [
       { date: "2026-12-10", name: "최O종", chart: "30072", lines: [["C65", 1], ["C80", 2], ["AFF", 1], ["ATT", 1]] },
       { date: "2026-12-10", name: "이O영", chart: "15219", lines: [["SP", 2]] },
@@ -58,8 +65,9 @@ window.DELIVERIES = [
   },
   {
     id: "2026-12-10b",
-    date: "2026-12-10",
-    title: "납품 예정 (12/9 박O현 사용분 · 납품일 미정)",
+    date: "2026-12-15",
+    title: "12/15(화) 납품 (12/9 박O현 사용분)",
+    fixed: { status: "done", by: "최은성", at: "2026-12-15" },
     patients: [
       { date: "2026-12-09", name: "박O현", chart: "30645", lines: [["C80", 2], ["ATT", 2], ["TT", 2]] }
     ],
