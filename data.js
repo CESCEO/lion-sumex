@@ -33,7 +33,7 @@ window.DELIVERIES = [
     patients: [
       { date: "2026-12-22", name: "문O민", chart: "30536", lines: [["S3", 1], ["SP", 1]] },
       { date: "2026-12-23", name: "정O찬", chart: "29712", lines: [["C65", 1], ["C80", 2], ["S1", 4]] },
-      { date: "2026-12-23", name: "김O연", chart: "30091", lines: [["SP", 1], ["S3", 1]] },
+      { date: "2026-12-23", name: "김O연", chart: "30791", lines: [["SP", 1], ["S3", 1]] },
       { date: "2026-12-24", name: "정O성", chart: "30845", lines: [["C65", 1], ["C80", 2], ["S1", 2], ["ATT", 2]] },
       { date: "2026-12-24", name: "정O재", chart: "25923", lines: [["C65", 1], ["C80", 2], ["S1", 3], ["ATT", 2]] },
       { date: "2026-12-29", name: "김O주", chart: "30820", lines: [["S3", 1], ["SP", 1]] }
